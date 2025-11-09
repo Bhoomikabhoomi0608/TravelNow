@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Trains - Wanderlust Bookings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>✈️ Wanderlust Booking</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="flights.html">Flights</a>
+            <a href="buses.html">Buses</a>
+            <a href="trains.html" class="active">Trains</a>
+            <a href="hotels.html">Hotels</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <h2>🚂 Book Your Train</h2>
+        <div class="search-box">
+            <select id="train-origin" required>
+                <option value="">From</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Hyderabad">Hyderabad</option>
+            </select>
+            
+            <select id="train-destination" required>
+                <option value="">To</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Hyderabad">Hyderabad</option>
+            </select>
+            
+            <input type="date" id="train-date" required>
+            <input type="number" id="train-passengers" placeholder="Passengers" min="1" max="6" value="1">
+            <button id="searchTrainBtn">SEARCH TRAINS</button>
+        </div>
+        <div id="train-error" class="error-message hidden"></div>
+    </main>
+
+    <section id="train-results" class="flight-results hidden">
+        <h3>🚂 Available Trains</h3>
+        <div id="trains-container" class="flights-container"></div>
+    </section>
+
+    <div id="trainBookingModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-train-btn">&times;</span>
+            <h2>Complete Your Booking</h2>
+            <div id="train-booking-summary" class="booking-summary"></div>
+            
+            <form id="trainBookingForm">
+                <h3>Passenger Details</h3>
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" placeholder="Phone" required>
+                
+                <h3>Payment Information</h3>
+                <input type="text" placeholder="Card Number" maxlength="16" required>
+                <div class="card-details">
+                    <input type="text" placeholder="MM/YY" maxlength="5" required>
+                    <input type="text" placeholder="CVV" maxlength="3" required>
+                </div>
+                
+                <button type="submit" class="btn-confirm">Confirm & Pay</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="trainConfirmationModal" class="modal hidden">
+        <div class="modal-content confirmation-content">
+            <div class="success-icon">✓</div>
+            <h2>🎉 Your Train Ticket is Confirmed!</h2>
+            <div id="train-confirmation-details"></div>
+            <button class="btn-confirm" onclick="closeTrainConfirmation()">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Wanderlust Bookings | Your Travel Partner</p>
+        <p>All Rights Reserved©Bhoomika</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

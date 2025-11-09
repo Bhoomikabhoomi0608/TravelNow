@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Buses - Wanderlust Bookings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>✈️ Wanderlust Booking</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="flights.html">Flights</a>
+            <a href="buses.html" class="active">Buses</a>
+            <a href="trains.html">Trains</a>
+            <a href="hotels.html">Hotels</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <h2>🚌 Book Your Bus</h2>
+        <div class="search-box">
+            <select id="bus-origin" required>
+                <option value="">From</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Pune">Pune</option>
+                <option value="Goa">Goa</option>
+            </select>
+            
+            <select id="bus-destination" required>
+                <option value="">To</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Pune">Pune</option>
+                <option value="Goa">Goa</option>
+            </select>
+            
+            <input type="date" id="bus-date" required>
+            <input type="number" id="bus-passengers" placeholder="Passengers" min="1" max="40" value="1">
+            <button id="searchBusBtn">SEARCH BUSES</button>
+        </div>
+        <div id="bus-error" class="error-message hidden"></div>
+    </main>
+
+    <section id="bus-results" class="flight-results hidden">
+        <h3>🚌 Available Buses</h3>
+        <div id="buses-container" class="flights-container"></div>
+    </section>
+
+    <div id="busBookingModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-bus-btn">&times;</span>
+            <h2>Complete Your Booking</h2>
+            <div id="bus-booking-summary" class="booking-summary"></div>
+            
+            <form id="busBookingForm">
+                <h3>Passenger Details</h3>
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" placeholder="Phone" required>
+                
+                <h3>Payment Information</h3>
+                <input type="text" placeholder="Card Number" maxlength="16" required>
+                <div class="card-details">
+                    <input type="text" placeholder="MM/YY" maxlength="5" required>
+                    <input type="text" placeholder="CVV" maxlength="3" required>
+                </div>
+                
+                <button type="submit" class="btn-confirm">Confirm & Pay</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="busConfirmationModal" class="modal hidden">
+        <div class="modal-content confirmation-content">
+            <div class="success-icon">✓</div>
+            <h2>🎉 Your Bus Ticket is Confirmed!</h2>
+            <div id="bus-confirmation-details"></div>
+            <button class="btn-confirm" onclick="closeBusConfirmation()">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Wanderlust Bookings | Your Travel Partner</p>
+        <p>All Rights Reserved©Bhoomika</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
